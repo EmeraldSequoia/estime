@@ -18,6 +18,13 @@ struct ESLeapSecondEvent {
 #define ESTotalLeapSeconds 27
 #define ESFirstLeapSecondTransition -899510400
 #define ESLastLeapSecondTransition 504921600
+// The expiry (#@ line) of the IERS leap-seconds.list against which the table below
+// was verified (fetched 2026-08-18; see chronometer-web's generated
+// src/astronomy/es-leap-second.ts for provenance).  The IERS announces leap seconds
+// only about six months ahead (Bulletin C), so through this instant the absence of
+// entries after 2017 is authoritative; past it a new leap second could have been
+// announced without this table knowing.  Update alongside the table.
+#define ESLeapSecondTableValidUntil 835833600   // 2027 Jun 28 00:00:00
 
 /*! Leap-second data needed for interval timing */
 class ESLeapSecond {
