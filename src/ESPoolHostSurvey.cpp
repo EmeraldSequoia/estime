@@ -1702,4 +1702,8 @@ const char *poolHosts[] = {
 };
 int numPoolHosts = sizeof(poolHosts) / sizeof(*poolHosts);
 
+#else
+// Keep the object file from being empty, which makes libtool warn "has no symbols"
+extern int ESPoolHostSurveyDummySymbol;
+int ESPoolHostSurveyDummySymbol = 0;
 #endif  // ES_SURVEY_POOL_HOSTS
